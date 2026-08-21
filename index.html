@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Авторизация в Wi-Fi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #111827 0%, #374151 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #111827;
+        }
+
+        .portal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #009846 0%, #22c55e 100%);
+            color: #ffffff;
+            padding: 32px 20px;
+            position: relative;
+        }
+
+        .banner-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .banner-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff;
+        }
+
+        .banner-title {
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .content-body {
+            padding: 28px 24px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-align: center;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            color: #111827;
+        }
+
+        .code-input:focus {
+            border-color: #009846;
+            box-shadow: 0 0 0 4px rgba(0, 152, 70, 0.15);
+        }
+
+        .error-message {
+            display: none;
+            color: #dc2626;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #009846;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+            box-shadow: 0 6px 16px rgba(0, 152, 70, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #00803a;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card">
+        <div class="banner">
+            <div class="banner-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+            </div>
+            <h1 class="banner-title">ЗАЙДИ В СДЭК<br>ЗА ПУЛЬТОМ</h1>
+        </div>
+
+        <div class="content-body">
+            <p class="info-text">
+                Для получения доступа к интернету введите код авторизации:
+            </p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label class="input-label" for="accessCode">Код доступа</label>
+                    <input 
+                        type="text" 
+                        id="accessCode" 
+                        class="code-input" 
+                        placeholder="••••" 
+                        autocomplete="off" 
+                        autofocus
+                        required
+                    />
+                    <div id="errorMsg" class="error-message">Неверный код доступа</div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Подключиться
+                </button>
+            </form>
+
+            <div class="footer-note">
+                Бесплатная гостевая сеть Wi-Fi
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PIN = "1234";
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const inputCode = document.getElementById("accessCode").value.trim();
+            const errorElement = document.getElementById("errorMsg");
+
+            if (inputCode !== CORRECT_PIN) {
+                errorElement.style.display = "block";
+                return;
+            }
+
+            errorElement.style.display = "none";
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const loginUrl = urlParams.get('loginurl') || urlParams.get('userurl');
+
+            if (loginUrl) {
+                const targetUrl = new URL(loginUrl);
+                targetUrl.searchParams.set('username', inputCode);
+                targetUrl.searchParams.set('password', inputCode);
+                window.location.href = targetUrl.toString();
+            } else {
+                window.location.href = "http://192.168.2.1:3990/logon?username=" + encodeURIComponent(inputCode);
+            }
+        }
+    </script>
+</body>
+</html>
